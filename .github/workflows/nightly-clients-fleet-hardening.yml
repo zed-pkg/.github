@@ -141,7 +141,7 @@ jobs:
           } >>"$GITHUB_OUTPUT"
           cat reports/discovery/summary.md >>"$GITHUB_STEP_SUMMARY"
       - name: Upload discovery report
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: clients-fleet-discovery
           path: reports/discovery
@@ -317,7 +317,7 @@ jobs:
           sha256sum toolchain/* > toolchain/SHA256SUMS
           sha256sum --check toolchain/SHA256SUMS
       - name: Upload canonical run toolchain
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: zed-clients-canonical-toolchain
           path: toolchain
@@ -434,7 +434,7 @@ jobs:
             --command python tools/run_clients_batch.py
       - name: Upload batch reports
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: client-hardening-batch-${{ matrix.batch_id }}
           path: reports
