@@ -162,7 +162,8 @@ jobs:
         working-directory: ${{ inputs['working-directory'] }}
         run: |
           set -euo pipefail
-          bins="$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[].targets[] | select(.kind | index("bin")) | .name' | sort -u)"
+          # jq writes CRLF line endings on Windows.
+          bins="$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[].targets[] | select(.kind | index("bin")) | .name' | tr -d '\r' | sort -u)"
           test -n "$bins"
           while IFS= read -r bin; do
             test -n "$bin" || continue
