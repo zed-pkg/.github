@@ -64,7 +64,7 @@ jobs:
         with:
           node-version: 22.23.4
       - name: Run canonical peer-authority parity and fresh Contract IR
-        uses: ORESoftware/typespec-json-schema-validator@f386c78e44c93309029e186799d926c652cb0d96
+        uses: ORESoftware/typespec-json-schema-validator@4cf581a45a9995e6a6adfd67be89759030a7c7c0
         with:
           typespec: ${{ inputs.typespec }}
           schema: ${{ inputs.schema }}
